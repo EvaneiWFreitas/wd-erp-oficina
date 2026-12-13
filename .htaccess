@@ -1,0 +1,12 @@
+Options -Indexes
+RewriteEngine On
+
+# Nega acesso direto a arquivos sensíveis
+RewriteRule ^(app|config|database|storage|uploads)/ - [F,L]
+RewriteRule ^(README\.md|.*\.sql|.*\.log)$ - [F,L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+RewriteRule ^ index.php [L]
