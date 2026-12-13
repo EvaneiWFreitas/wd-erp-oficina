@@ -24,7 +24,11 @@ use App\Core\Auth;
           <tr>
             <td>
               <div class="d-flex align-items-center gap-2">
-                <span class="avatar" style="width:34px;height:34px;font-size:.7rem"><?= e(initials($u['name'])) ?></span>
+                <?php if (!empty($u['photo_path'])): ?>
+                  <img class="avatar" style="width:34px;height:34px" src="<?= e(medias($u['photo_path'])) ?>" alt="">
+                <?php else: ?>
+                  <span class="avatar" style="width:34px;height:34px;font-size:.7rem"><?= e(initials($u['name'])) ?></span>
+                <?php endif; ?>
                 <div><div class="fw-semibold"><?= e($u['name']) ?><?= (int)$u['id'] === Auth::id() ? ' <span class="badge text-bg-info">você</span>' : '' ?></div><div class="small text-secondary"><?= e($u['email']) ?></div></div>
               </div>
             </td>

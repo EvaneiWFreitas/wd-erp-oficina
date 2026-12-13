@@ -12,6 +12,7 @@ $phone = setting('shop_phone', '');
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="<?= e(asset('css/app.css')) ?>" rel="stylesheet">
+<?= favicon_tags() ?>
 </head>
 <body class="auth-body">
 <div class="auth-wrap py-4">

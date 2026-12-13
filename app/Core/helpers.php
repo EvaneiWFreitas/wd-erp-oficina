@@ -197,7 +197,7 @@ function upload_file(array $file, string $folder, array $allowed = ['image/jpeg'
     if ($file['size'] > $max) throw new RuntimeException('Arquivo excede o limite de ' . config('uploads.max_mb', 8) . 'MB.');
     $mime = function_exists('mime_content_type') ? mime_content_type($file['tmp_name']) : ($file['type'] ?? '');
     if (!in_array($mime, $allowed, true)) throw new RuntimeException('Tipo de arquivo não permitido.');
-    $extBase = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'application/pdf' => 'pdf'];
+    $extBase = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/vnd.microsoft.icon' => 'ico', 'image/x-icon' => 'ico', 'application/pdf' => 'pdf'];
     $ext = $extBase[$mime] ?? strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
     $dir = ROOT_PATH . '/uploads/' . trim($folder, '/');
     if (!is_dir($dir)) mkdir($dir, 0775, true);
@@ -211,6 +211,17 @@ function upload_file(array $file, string $folder, array $allowed = ['image/jpeg'
 function medias(string $path): string
 {
     return url('media?f=' . urlencode($path));
+}
+
+function favicon_tags(): string
+{
+    $path = (string)setting('favicon_path', '');
+    if ($path !== '') {
+        return '<link rel="icon" href="' . e(medias($path)) . '">'
+            . '<link rel="apple-touch-icon" href="' . e(medias($path)) . '">';
+    }
+    return '<link rel="icon" type="image/svg+xml" href="' . e(asset('favicon.svg')) . '">'
+        . '<link rel="icon" type="image/png" sizes="32x32" href="' . e(asset('favicon.png')) . '">';
 }
 
 function initials(string $name): string

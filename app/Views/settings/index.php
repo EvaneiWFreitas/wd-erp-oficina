@@ -35,6 +35,18 @@
             <input class="form-control" type="file" name="logo" accept="image/*">
             <?php if (setting('logo_path')): ?><div class="form-check mt-2"><input class="form-check-input" type="checkbox" disabled checked><label class="form-check-label small text-secondary">Logotipo atual configurado</label></div><?php endif; ?>
           </div>
+          <div class="col-md-4">
+            <label class="form-label">Ícone do navegador (favicon)</label>
+            <input class="form-control" type="file" name="favicon" accept=".ico,image/x-icon,image/png,image/jpeg,image/webp">
+            <?php if (setting('favicon_path')): ?>
+              <div class="d-flex align-items-center gap-3 mt-2">
+                <img src="<?= e(medias(setting('favicon_path'))) ?>" alt="Ícone atual" style="width:28px;height:28px;object-fit:contain">
+                <div class="form-check mb-0"><input class="form-check-input" type="checkbox" name="favicon_remove" value="1" id="faviconRemove"><label class="form-check-label small text-secondary" for="faviconRemove">Restaurar ícone padrão</label></div>
+              </div>
+            <?php else: ?>
+              <div class="form-text">Ícone exibido na aba do navegador. Prefira PNG 32x32 ou arquivo .ico.</div>
+            <?php endif; ?>
+          </div>
           <div class="col-12"><label class="form-label">Rodapé de impressão (OS/orçamentos)</label><input class="form-control" name="print_footer" value="<?= e(old('print_footer', setting('print_footer', ''))) ?>"></div>
         </div>
       </div>

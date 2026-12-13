@@ -77,6 +77,7 @@ class UserController extends AdminController
             $this->redirect('admin/usuarios/novo');
         }
         $data['password_hash'] = password_hash((string)$_POST['password'], PASSWORD_DEFAULT);
+        $data = $this->applyPhoto($data, null);
         $id = User::create($data);
         $this->saveModules($id);
         Audit::log('criar', 'users', $id, 'Usuário criado: ' . $data['email']);
@@ -118,6 +119,7 @@ class UserController extends AdminController
             }
         }
         if ($password !== '') $data['password_hash'] = password_hash($password, PASSWORD_DEFAULT);
+        $data = $this->applyPhoto($data, $user);
         User::updateRow((int)$id, $data);
         $this->saveModules((int)$id);
         Audit::log('editar', 'users', (int)$id, 'Usuário atualizado: ' . $data['email']);
@@ -145,6 +147,7 @@ class UserController extends AdminController
             }
         }
         User::deleteRow((int)$id);
+        $this->deletePhotoFile($user['photo_path'] ?? null);
         Audit::log('excluir', 'users', (int)$id, 'Usuário excluído: ' . $user['email']);
         flash('success', 'Usuário excluído.');
         $this->redirect('admin/usuarios');
@@ -158,6 +161,34 @@ class UserController extends AdminController
             'role' => (string)$this->post('role', 'atendente'),
             'active' => isset($_POST['active']) ? 1 : ($isEdit ? 0 : 1),
         ];
+    }
+
+    private function applyPhoto(array $data, ?array $user): array
+    {
+        $old = $user['photo_path'] ?? null;
+        if (!empty($_FILES['photo']['name'])) {
+            try {
+                $path = upload_file($_FILES['photo'], 'users');
+            } catch (\Throwable $e) {
+                flash('warning', 'Dados salvos, mas a foto não pôde ser enviada: ' . $e->getMessage());
+                return $data;
+            }
+            if ($path) {
+                $data['photo_path'] = $path;
+                $this->deletePhotoFile($old);
+            }
+        } elseif ($this->post('photo_remove')) {
+            $data['photo_path'] = null;
+            $this->deletePhotoFile($old);
+        }
+        return $data;
+    }
+
+    private function deletePhotoFile(?string $path): void
+    {
+        if (!$path) return;
+        $file = ROOT_PATH . '/uploads/' . $path;
+        if (is_file($file)) @unlink($file);
     }
 
     private function saveModules(int $userId): void

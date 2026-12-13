@@ -15,7 +15,7 @@ class MediaController extends Controller
             exit('Arquivo não encontrado.');
         }
         $relative = str_replace('\\', '/', substr($path, strlen($uploadsBase) + 1));
-        $publicPrefixes = ['gallery/', 'site/', 'logo/'];
+        $publicPrefixes = ['gallery/', 'site/', 'logo/', 'favicon/'];
         $isPublic = false;
         foreach ($publicPrefixes as $prefix) {
             if (str_starts_with($relative, $prefix)) $isPublic = true;
@@ -26,7 +26,7 @@ class MediaController extends Controller
         }
         $finfo = new \finfo(FILEINFO_MIME_TYPE);
         $mime = $finfo->file($path) ?: 'application/octet-stream';
-        $allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf'];
+        $allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/vnd.microsoft.icon', 'image/x-icon', 'application/pdf'];
         if (!in_array($mime, $allowed, true)) {
             http_response_code(403);
             exit('Tipo não permitido.');

@@ -60,6 +60,7 @@ $navItems = [
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <link href="<?= e(asset('css/app.css')) ?>" rel="stylesheet">
+<?= favicon_tags() ?>
 </head>
 <body>
 <div class="app-shell">
@@ -121,7 +122,11 @@ $navItems = [
         </div>
         <div class="dropdown">
           <button class="btn btn-user" data-bs-toggle="dropdown" aria-expanded="false">
-            <span class="avatar"><?= e(initials($user['name'] ?? 'U')) ?></span>
+            <?php if (!empty($user['photo_path'])): ?>
+              <img class="avatar" src="<?= e(medias($user['photo_path'])) ?>" alt="Foto de <?= e($user['name'] ?? '') ?>">
+            <?php else: ?>
+              <span class="avatar"><?= e(initials($user['name'] ?? 'U')) ?></span>
+            <?php endif; ?>
             <span class="d-none d-sm-block text-start">
               <span class="d-block small fw-semibold"><?= e($user['name'] ?? '') ?></span>
               <span class="d-block text-secondary" style="font-size:.72rem"><?= e(role_label($user['role'] ?? '')) ?></span>

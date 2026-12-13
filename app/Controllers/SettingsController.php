@@ -47,6 +47,17 @@ class SettingsController extends AdminController
                 $path = upload_file($_FILES['logo'], 'logo');
                 if ($path) set_setting('logo_path', $path);
             }
+            if (!empty($_FILES['favicon']['name'])) {
+                $path = upload_file($_FILES['favicon'], 'favicon', ['image/jpeg', 'image/png', 'image/webp', 'image/vnd.microsoft.icon', 'image/x-icon']);
+                if ($path) set_setting('favicon_path', $path);
+            } elseif ($this->post('favicon_remove')) {
+                $current = (string)setting('favicon_path', '');
+                if ($current !== '') {
+                    $file = ROOT_PATH . '/uploads/' . $current;
+                    if (is_file($file)) @unlink($file);
+                }
+                set_setting('favicon_path', '');
+            }
             if (!empty($_FILES['hero']['name'])) {
                 $path = upload_file($_FILES['hero'], 'site');
                 if ($path) set_setting('site_hero_image', $path);

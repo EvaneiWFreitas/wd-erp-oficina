@@ -72,6 +72,8 @@ $token = $_SESSION['install_csrf'];
 <title>Instalação — W&D ERP Oficina Mecânica</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="<?= e(asset('favicon.svg')) ?>">
+<link rel="icon" type="image/png" sizes="32x32" href="<?= e(asset('favicon.png')) ?>">
 <style>
 body{min-height:100vh;background:radial-gradient(circle at 15% 10%,#12335d,#0a1628 55%,#050b14);color:#e8eef7;display:flex;align-items:center;padding:32px 0}
 .card-install{max-width:960px;margin:auto;background:#0f1d31;border:1px solid #24395a;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
