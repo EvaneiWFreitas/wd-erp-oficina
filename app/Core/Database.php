@@ -67,6 +67,18 @@ class Database
     public static function transaction(callable $fn)
     {
         $pdo = self::pdo();
+        if ($pdo->inTransaction()) {
+            $savepoint = 'sp_' . bin2hex(random_bytes(4));
+            $pdo->exec('SAVEPOINT ' . $savepoint);
+            try {
+                $result = $fn($pdo);
+                $pdo->exec('RELEASE SAVEPOINT ' . $savepoint);
+                return $result;
+            } catch (\Throwable $e) {
+                $pdo->exec('ROLLBACK TO SAVEPOINT ' . $savepoint);
+                throw $e;
+            }
+        }
         $pdo->beginTransaction();
         try {
             $result = $fn($pdo);

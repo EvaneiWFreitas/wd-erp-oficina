@@ -67,11 +67,10 @@ class Installer
         self::runSchema($pdo, $db['name']);
 
         $secret = bin2hex(random_bytes(32));
-        self::writeConfig($db, $secret);
 
         $installId = 'WD-' . strtoupper(substr(hash('sha256', php_uname('n') . '|' . ROOT_PATH . '|' . random_bytes(16)), 0, 16));
         $now = date('Y-m-d H:i:s');
-        $trialDays = (int)(config('license.trial_days') ?: 30);
+        $trialDays = 30;
         $expires = date('Y-m-d H:i:s', strtotime('+' . $trialDays . ' days'));
         $signature = hash_hmac('sha256', 'trial|' . $installId . '|' . $now . '|' . $expires, $secret);
 
@@ -171,6 +170,8 @@ class Installer
         foreach ($services as $s) $insSrv->execute($s);
 
         $pdo->commit();
+
+        self::writeConfig($db, $secret);
 
         return ['install_id' => $installId, 'expires' => $expires, 'admin_id' => $adminId];
     }

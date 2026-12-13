@@ -40,8 +40,9 @@ class Vehicle extends Model
         return ['rows' => $rows, 'total' => $total, 'page' => max(1, $page), 'per_page' => $perPage];
     }
 
-    public static function options(?int $clientId = null): array
+    public static function options(...$args): array
     {
+        $clientId = $args[0] ?? null;
         $sql = 'SELECT id, brand, model, plate FROM vehicles';
         $params = [];
         if ($clientId) {

@@ -54,7 +54,7 @@ set_exception_handler(function (Throwable $e) {
         echo '<pre style="padding:20px;font-family:monospace">' . e($e->getMessage()) . "\n\n" . e($e->getTraceAsString()) . '</pre>';
         return;
     }
-    View::render('errors/500', [], null);
+    \App\Core\View::render('errors/500', [], null);
 });
 
 $router = new App\Core\Router();

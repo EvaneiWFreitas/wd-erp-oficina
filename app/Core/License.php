@@ -119,6 +119,37 @@ class License
         return ['ok' => true, 'message' => 'Licença ativada com sucesso!', 'expires' => $expires];
     }
 
+    public static function extend(int $days, ?int $userId = null): void
+    {
+        if ($days <= 0) throw new \InvalidArgumentException('Período inválido.');
+        $current = Database::first("SELECT * FROM licenses WHERE status = 'ativa' ORDER BY id DESC LIMIT 1");
+        if (!$current) throw new \RuntimeException('Não existe licença ativa para prorrogar.');
+        $base = $current['expires_at'] ? max(time(), strtotime($current['expires_at'])) : time();
+        $starts = date('Y-m-d H:i:s');
+        $expires = date('Y-m-d H:i:s', $base + $days * 86400);
+        $type = $current['license_type'];
+        $signature = self::sign(self::canonical($type, self::installId(), $starts, $expires));
+        Database::transaction(function () use ($current, $type, $starts, $expires, $signature, $days, $userId) {
+            Database::update('licenses', ['status' => 'substituida'], 'id = ?', [(int)$current['id']]);
+            $id = Database::insert('licenses', [
+                'license_type' => $type,
+                'install_id' => self::installId(),
+                'key_hash' => hash('sha256', 'EXTEND-' . $current['id'] . '-' . $starts),
+                'starts_at' => $starts,
+                'expires_at' => $expires,
+                'signature' => $signature,
+                'status' => 'ativa',
+                'activated_by' => $userId,
+            ]);
+            Database::insert('license_history', [
+                'license_id' => $id,
+                'action' => 'prorrogacao',
+                'details' => 'Licença prorrogada manualmente por ' . $days . ' dia(s). Novo vencimento: ' . $expires . '.',
+                'user_id' => $userId,
+            ]);
+        });
+    }
+
     public static function status(): array
     {
         $invalid = ['valid' => false, 'type' => null, 'expires_at' => null, 'starts_at' => null, 'remaining_days' => 0, 'reason' => '', 'license' => null];

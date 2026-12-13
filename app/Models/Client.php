@@ -19,7 +19,7 @@ class Client extends Model
         return 'CLI' . str_pad((string)($max + 1), 4, '0', STR_PAD_LEFT);
     }
 
-    public static function options(): array
+    public static function options(...$args): array
     {
         $rows = Database::all('SELECT id, code, name FROM clients ORDER BY name');
         $out = [];

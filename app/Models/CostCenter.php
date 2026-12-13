@@ -9,7 +9,7 @@ class CostCenter extends Model
     protected static array $fillable = ['name'];
     protected static string $orderBy = 'name ASC';
 
-    public static function options(): array
+    public static function options(...$args): array
     {
         $out = [];
         foreach (self::all('name') as $r) $out[$r['id']] = $r['name'];

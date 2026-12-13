@@ -9,8 +9,9 @@ class FinancialCategory extends Model
     protected static array $fillable = ['name', 'type'];
     protected static string $orderBy = 'name ASC';
 
-    public static function options(string $type = ''): array
+    public static function options(...$args): array
     {
+        $type = (string)($args[0] ?? '');
         $rows = $type !== ''
             ? \App\Core\Database::all('SELECT * FROM financial_categories WHERE type = ? ORDER BY name', [$type])
             : self::all('name');

@@ -1,0 +1,141 @@
+[13-Dec-2026 11:44:37 America/Sao_Paulo] PHP Fatal error:  Declaration of App\Models\Client::options(): array must be compatible with App\Core\Model::options(string $label = 'name', string $value = 'id', string $where = '', array $params = []): array in C:\xampp\htdocs\wd-erp-oficina\app\Models\Client.php on line 22
+Stack trace:
+#0 C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php(12): require()
+#1 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\CrudController.php(46): {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:9}('App\\Models\\Clie...')
+#2 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\CrudController.php(25): App\Controllers\CrudController->search('')
+#3 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(62): App\Controllers\CrudController->index()
+#4 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(41): App\Core\Router->call('App\\Controllers...', Array)
+#5 C:\xampp\htdocs\wd-erp-oficina\index.php(5): App\Core\Router->dispatch()
+#6 {main}
+[13-Dec-2026 11:44:37 America/Sao_Paulo] PHP Fatal error:  Declaration of App\Models\Vehicle::options(?int $clientId = null): array must be compatible with App\Core\Model::options(string $label = 'name', string $value = 'id', string $where = '', array $params = []): array in C:\xampp\htdocs\wd-erp-oficina\app\Models\Vehicle.php on line 43
+Stack trace:
+#0 C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php(12): require()
+#1 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\VehicleController.php(24): {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:9}('App\\Models\\Vehi...')
+#2 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\CrudController.php(25): App\Controllers\VehicleController->search('')
+#3 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(62): App\Controllers\CrudController->index()
+#4 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(41): App\Core\Router->call('App\\Controllers...', Array)
+#5 C:\xampp\htdocs\wd-erp-oficina\index.php(5): App\Core\Router->dispatch()
+#6 {main}
+[13-Dec-2026 11:44:37 America/Sao_Paulo] PHP Fatal error:  Declaration of App\Models\Service::options(): array must be compatible with App\Core\Model::options(string $label = 'name', string $value = 'id', string $where = '', array $params = []): array in C:\xampp\htdocs\wd-erp-oficina\app\Models\Service.php on line 13
+Stack trace:
+#0 C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php(12): require()
+#1 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\CrudController.php(46): {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:9}('App\\Models\\Serv...')
+#2 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\CrudController.php(25): App\Controllers\CrudController->search('')
+#3 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(62): App\Controllers\CrudController->index()
+#4 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(41): App\Core\Router->call('App\\Controllers...', Array)
+#5 C:\xampp\htdocs\wd-erp-oficina\index.php(5): App\Core\Router->dispatch()
+#6 {main}
+[13-Dec-2026 11:44:37 America/Sao_Paulo] PHP Fatal error:  Declaration of App\Models\Supplier::options(): array must be compatible with App\Core\Model::options(string $label = 'name', string $value = 'id', string $where = '', array $params = []): array in C:\xampp\htdocs\wd-erp-oficina\app\Models\Supplier.php on line 13
+Stack trace:
+#0 C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php(12): require()
+#1 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\CrudController.php(46): {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:9}('App\\Models\\Supp...')
+#2 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\CrudController.php(25): App\Controllers\CrudController->search('')
+#3 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(62): App\Controllers\CrudController->index()
+#4 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(41): App\Core\Router->call('App\\Controllers...', Array)
+#5 C:\xampp\htdocs\wd-erp-oficina\index.php(5): App\Core\Router->dispatch()
+#6 {main}
+[13-Dec-2026 11:44:38 America/Sao_Paulo] PHP Fatal error:  Declaration of App\Models\Client::options(): array must be compatible with App\Core\Model::options(string $label = 'name', string $value = 'id', string $where = '', array $params = []): array in C:\xampp\htdocs\wd-erp-oficina\app\Models\Client.php on line 22
+Stack trace:
+#0 C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php(12): require()
+#1 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\WorkOrderController.php(76): {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:9}('App\\Models\\Clie...')
+#2 C:\xampp\htdocs\wd-erp-oficina\app\Controllers\WorkOrderController.php(56): App\Controllers\WorkOrderController->form(NULL)
+#3 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(62): App\Controllers\WorkOrderController->create()
+#4 C:\xampp\htdocs\wd-erp-oficina\app\Core\Router.php(41): App\Core\Router->call('App\\Controllers...', Array)
+#5 C:\xampp\htdocs\wd-erp-oficina\index.php(5): App\Core\Router->dispatch()
+#6 {main}
+[13-Dec-2026 14:07:10 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:32
+[13-Dec-2026 14:07:10 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:07:17 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:32
+[13-Dec-2026 14:07:17 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:07:40 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:32
+[13-Dec-2026 14:07:40 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:08:16 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:08:16 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:08:23 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:08:23 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:08:27 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:08:27 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:08:31 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:08:31 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:09:09 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:09:09 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:10:13 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:10:13 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:11:11 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:11:11 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:11:17 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:11:17 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:11:32 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:11:32 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:12:45 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:12:45 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:12:52 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:12:52 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 14:17:27 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 14:17:27 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[13-Dec-2026 17:34:37 America/Sao_Paulo] [WD ERP] Class "Database" not found em C:\xampp\htdocs\wd-erp-oficina\app\Views\public\home.php:29
+[13-Dec-2026 17:34:37 America/Sao_Paulo] PHP Fatal error:  Uncaught Error: Class "View" not found in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:57
+Stack trace:
+#0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
+#1 {main}
+  thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57

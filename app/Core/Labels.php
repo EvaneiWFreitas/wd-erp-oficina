@@ -42,6 +42,17 @@ class Labels
         'cancelado' => 'Cancelado',
     ];
 
+    public const PAYMENT_METHODS = [
+        'dinheiro' => 'Dinheiro',
+        'pix' => 'PIX',
+        'cartao_credito' => 'Cartão de crédito',
+        'cartao_debito' => 'Cartão de débito',
+        'transferencia' => 'Transferência bancária',
+        'boleto' => 'Boleto',
+        'cheque' => 'Cheque',
+        'outro' => 'Outro',
+    ];
+
     public const ROLES = [
         'admin' => 'Administrador principal',
         'gerente' => 'Gerente',

@@ -4,20 +4,6 @@ namespace App\Models;
 use App\Core\Database;
 use App\Core\Model;
 
-class FinancialCategory extends Model
-{
-    protected static string $table = 'financial_categories';
-    protected static array $fillable = ['name', 'type'];
-    protected static string $orderBy = 'name ASC';
-}
-
-class CostCenter extends Model
-{
-    protected static string $table = 'cost_centers';
-    protected static array $fillable = ['name'];
-    protected static string $orderBy = 'name ASC';
-}
-
 class Account extends Model
 {
     protected static string $table = 'accounts';
