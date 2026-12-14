@@ -135,10 +135,9 @@ $whats = preg_replace('/\D/', '', (string)$budget['client_whatsapp']);
         <?php endif; ?>
       </div>
     </div>
-    <?php if (!$convertido): ?>
-      <div class="card border-0 shadow-sm"><div class="card-body">
-        <form method="post" action="<?= e(url('admin/orcamentos/' . $budget['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir este orçamento?');"><?= csrf_field() ?><button class="btn btn-outline-danger w-100"><i class="bi bi-trash me-1"></i>Excluir orçamento</button></form>
-      </div></div>
-    <?php endif; ?>
+    <div class="card border-0 shadow-sm"><div class="card-body">
+      <?php if ($convertido): ?><div class="small text-secondary mb-2">A OS gerada a partir deste orçamento será mantida.</div><?php endif; ?>
+      <form method="post" action="<?= e(url('admin/orcamentos/' . $budget['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir este orçamento? Esta ação não pode ser desfeita.');"><?= csrf_field() ?><button class="btn btn-outline-danger w-100"><i class="bi bi-trash me-1"></i>Excluir orçamento</button></form>
+    </div></div>
   </div>
 </div>

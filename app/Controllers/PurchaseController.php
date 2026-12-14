@@ -38,7 +38,39 @@ class PurchaseController extends AdminController
         $this->view('purchases/form', [
             'pageTitle' => 'Nova compra',
             'suppliers' => Supplier::options(),
+            'purchase' => null,
         ]);
+    }
+
+    public function edit(string $id): void
+    {
+        $purchase = $this->load($id);
+        if ($purchase['status'] !== 'solicitado') {
+            flash('danger', 'Somente compras solicitadas podem ser editadas.');
+            $this->redirect('admin/compras/' . $id);
+        }
+        $this->view('purchases/form', [
+            'pageTitle' => 'Editar compra ' . $purchase['number'],
+            'suppliers' => Supplier::options(),
+            'purchase' => $purchase,
+        ]);
+    }
+
+    public function update(string $id): void
+    {
+        $this->requirePost();
+        $purchase = $this->load($id);
+        if ($purchase['status'] !== 'solicitado') {
+            flash('danger', 'Somente compras solicitadas podem ser editadas.');
+            $this->redirect('admin/compras/' . $id);
+        }
+        Purchase::updateRow((int)$id, [
+            'supplier_id' => $this->post('supplier_id') ? (int)$this->post('supplier_id') : null,
+            'notes' => trim((string)$this->post('notes', '')),
+        ]);
+        Audit::log('editar', 'purchases', (int)$id, 'Compra editada: ' . $purchase['number']);
+        flash('success', 'Compra atualizada.');
+        $this->redirect('admin/compras/' . $id);
     }
 
     public function store(): void
@@ -194,12 +226,40 @@ class PurchaseController extends AdminController
         $this->requirePost();
         $purchase = $this->load($id);
         if ($purchase['status'] === 'recebido') {
-            flash('danger', 'Compras recebidas não podem ser excluídas (estoque e financeiro já lançados).');
-            $this->redirect('admin/compras/' . $id);
+            $items = Purchase::items((int)$id);
+            try {
+                Database::transaction(function () use ($purchase, $items, $id) {
+                    foreach ($items as $item) {
+                        if ($item['part_id']) {
+                            Part::adjustStock(
+                                (int)$item['part_id'],
+                                (float)$item['qty'],
+                                'saida',
+                                (float)$item['unit_cost'],
+                                'Estorno por exclusão da compra ' . $purchase['number'],
+                                'purchase',
+                                (int)$id,
+                                Auth::id()
+                            );
+                        }
+                    }
+                    Database::run(
+                        "DELETE FROM accounts WHERE type = 'pagar' AND paid_amount <= 0 AND status NOT IN ('pago','parcial') AND (description LIKE ? OR notes LIKE ?)",
+                        ['Compra ' . $purchase['number'] . '%', '%' . $purchase['number'] . '%']
+                    );
+                    Database::run('DELETE FROM purchases WHERE id = ?', [(int)$id]);
+                });
+            } catch (\Throwable $e) {
+                flash('danger', 'Não foi possível excluir a compra: ' . $e->getMessage());
+                $this->redirect('admin/compras/' . $id);
+            }
+            Audit::log('excluir', 'purchases', (int)$id, 'Compra recebida excluída com estorno: ' . $purchase['number']);
+            flash('success', 'Compra excluída. Estoque estornado e conta a pagar não paga removida.');
+        } else {
+            Purchase::deleteRow((int)$id);
+            Audit::log('excluir', 'purchases', (int)$id, 'Compra excluída: ' . $purchase['number']);
+            flash('success', 'Compra excluída.');
         }
-        Purchase::deleteRow((int)$id);
-        Audit::log('excluir', 'purchases', (int)$id, 'Compra excluída: ' . $purchase['number']);
-        flash('success', 'Compra excluída.');
         $this->redirect('admin/compras');
     }
 

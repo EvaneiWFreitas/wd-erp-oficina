@@ -126,6 +126,39 @@ class WorkOrderService
         });
     }
 
+    /**
+     * Exclui a OS desfazendo seus efeitos: estorna o estoque, remove as comissões
+     * geradas por ela e as contas ainda não pagas. Contas já pagas são preservadas
+     * (as FKs ON DELETE SET NULL desfazem apenas o vínculo com a OS).
+     */
+    public static function purge(int $osId): void
+    {
+        $os = WorkOrder::find($osId);
+        if (!$os) return;
+        Database::transaction(function () use ($os) {
+            if ((int)$os['stock_applied']) {
+                foreach (WorkOrder::items((int)$os['id']) as $item) {
+                    if ($item['type'] !== 'peca' || !$item['ref_id']) continue;
+                    $part = Part::find((int)$item['ref_id']);
+                    if (!$part) continue;
+                    Part::adjustStock(
+                        (int)$part['id'],
+                        (float)$item['qty'],
+                        'entrada',
+                        (float)$part['cost'],
+                        'Estorno por exclusão da OS ' . $os['number'],
+                        'work_order',
+                        (int)$os['id'],
+                        Auth::id()
+                    );
+                }
+            }
+            Database::run('DELETE FROM commissions WHERE work_order_id = ?', [(int)$os['id']]);
+            Database::run("DELETE FROM accounts WHERE work_order_id = ? AND paid_amount <= 0 AND status NOT IN ('pago','parcial')", [(int)$os['id']]);
+            Database::run('DELETE FROM work_orders WHERE id = ?', [(int)$os['id']]);
+        });
+    }
+
     public static function recalculate(int $osId): float
     {
         $items = WorkOrder::items($osId);

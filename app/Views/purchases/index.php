@@ -38,7 +38,10 @@
             <td class="text-end fw-semibold"><?= money($p['total']) ?></td>
             <td class="small"><?= e(datebr($p['created_at'])) ?></td>
             <td class="small"><?= $p['received_at'] ? e(datebr($p['received_at'])) : '—' ?></td>
-            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="<?= e(url('admin/compras/' . $p['id'])) ?>"><i class="bi bi-eye"></i></a></td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-primary" href="<?= e(url('admin/compras/' . $p['id'])) ?>" title="Abrir"><i class="bi bi-eye"></i></a>
+              <?php if ($p['status'] === 'solicitado'): ?><a class="btn btn-sm btn-outline-secondary" href="<?= e(url('admin/compras/' . $p['id'] . '/editar')) ?>" title="Editar"><i class="bi bi-pencil"></i></a><?php endif; ?>
+            </td>
           </tr>
         <?php endforeach; ?>
         </tbody>

@@ -3,6 +3,8 @@ namespace App\Controllers;
 
 use App\Models\Client;
 use App\Models\Vehicle;
+use App\Core\Audit;
+use App\Core\Database;
 
 class VehicleController extends CrudController
 {
@@ -79,6 +81,20 @@ class VehicleController extends CrudController
         $this->redirect($this->route . '/' . $id);
     }
 
+    protected function form(?array $record): void
+    {
+        $this->view('vehicles/form', [
+            'pageTitle' => ($record ? 'Editar ' : 'Novo ') . strtolower($this->singular),
+            'title' => ($record ? 'Editar ' : 'Novo ') . strtolower($this->singular),
+            'route' => $this->route,
+            'fields' => $this->resolveFields(),
+            'record' => $record,
+            'singular' => $this->singular,
+            'photos' => $record ? Vehicle::photos((int)$record['id']) : [],
+            'photoRoute' => $this->route,
+        ]);
+    }
+
     public function show(string $id): void
     {
         $vehicle = Vehicle::find((int)$id);
@@ -93,6 +109,41 @@ class VehicleController extends CrudController
             'vehicle' => $vehicle,
             'client' => $client,
             'history' => $history,
+            'photos' => Vehicle::photos((int)$id),
         ]);
+    }
+
+    public function uploadPhoto(string $id): void
+    {
+        $this->requirePost();
+        $vehicle = Vehicle::find((int)$id);
+        if (!$vehicle) {
+            flash('danger', 'Veículo não encontrado.');
+            $this->redirect($this->route);
+        }
+        try {
+            $path = upload_file($_FILES['photo'] ?? [], 'vehicles/' . (int)$id);
+            if (!$path) throw new \RuntimeException('Selecione uma imagem.');
+            Vehicle::addPhoto((int)$id, $path);
+            Audit::log('foto', $this->module, (int)$id, 'Foto adicionada ao veículo');
+            flash('success', 'Foto adicionada.');
+        } catch (\Throwable $e) {
+            flash('danger', $e->getMessage());
+        }
+        $this->redirect($this->route . '/' . $id);
+    }
+
+    public function deletePhoto(string $id, string $photoId): void
+    {
+        $this->requirePost();
+        $photo = Database::first('SELECT * FROM vehicle_photos WHERE id = ? AND vehicle_id = ?', [(int)$photoId, (int)$id]);
+        if ($photo) {
+            $file = ROOT_PATH . '/uploads/' . $photo['file_path'];
+            if (is_file($file)) @unlink($file);
+            Vehicle::deletePhoto((int)$photoId, (int)$id);
+            Audit::log('foto', $this->module, (int)$id, 'Foto removida do veículo');
+            flash('success', 'Foto removida.');
+        }
+        $this->redirect($this->route . '/' . $id);
     }
 }

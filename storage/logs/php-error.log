@@ -139,3 +139,19 @@ Stack trace:
 #0 [internal function]: {closure:C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php:50}(Object(Error))
 #1 {main}
   thrown in C:\xampp\htdocs\wd-erp-oficina\app\bootstrap.php on line 57
+[14-Dec-2026 06:29:53 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 06:29:53 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23
+[14-Dec-2026 06:30:58 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 06:30:58 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23
+[14-Dec-2026 06:31:25 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 06:31:25 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23
+[14-Dec-2026 06:31:29 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 06:31:29 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23
+[14-Dec-2026 06:37:08 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 06:37:08 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23
+[14-Dec-2026 09:07:47 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 09:07:47 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23
+[14-Dec-2026 11:22:59 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 11:22:59 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23
+[14-Dec-2026 11:23:25 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 10
+[14-Dec-2026 11:23:25 America/Sao_Paulo] PHP Warning:  Undefined variable $route in C:\xampp\htdocs\wd-erp-oficina\app\Views\vehicles\_photos.php on line 23

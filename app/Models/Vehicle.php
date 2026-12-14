@@ -65,4 +65,44 @@ class Vehicle extends Model
             [$vehicleId]
         );
     }
+
+    public static function photos(int $vehicleId): array
+    {
+        return Database::all('SELECT * FROM vehicle_photos WHERE vehicle_id = ? ORDER BY id DESC', [$vehicleId]);
+    }
+
+    public static function addPhoto(int $vehicleId, string $filePath): void
+    {
+        Database::insert('vehicle_photos', ['vehicle_id' => $vehicleId, 'file_path' => $filePath]);
+    }
+
+    public static function deletePhoto(int $photoId, int $vehicleId): void
+    {
+        Database::run('DELETE FROM vehicle_photos WHERE id = ? AND vehicle_id = ?', [$photoId, $vehicleId]);
+    }
+
+    public static function showcase(string $category = '', int $limit = 60): array
+    {
+        $sql = 'SELECT v.*, c.name AS client_name, c.code AS client_code, c.city AS client_city, c.state AS client_state
+                FROM vehicles v JOIN clients c ON c.id = v.client_id
+                WHERE 1 = 1';
+        $params = [];
+        if ($category !== '') {
+            $sql .= ' AND v.category = ?';
+            $params[] = $category;
+        }
+        $sql .= ' ORDER BY v.category, v.brand, v.model, v.id DESC LIMIT ' . max(1, $limit);
+        $rows = Database::all($sql, $params);
+        if (!$rows) return [];
+        $ids = array_column($rows, 'id');
+        $photos = Database::all(
+            'SELECT * FROM vehicle_photos WHERE vehicle_id IN (' . implode(',', array_fill(0, count($ids), '?')) . ') ORDER BY id',
+            $ids
+        );
+        $byVehicle = [];
+        foreach ($photos as $p) $byVehicle[(int)$p['vehicle_id']][] = $p;
+        foreach ($rows as &$r) $r['photos'] = $byVehicle[(int)$r['id']] ?? [];
+        unset($r);
+        return $rows;
+    }
 }

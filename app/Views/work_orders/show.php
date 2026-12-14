@@ -22,6 +22,10 @@ $whats = preg_replace('/\D/', '', (string)$os['client_whatsapp']);
     <?php if ($whats): ?><a class="btn btn-outline-success" target="_blank" rel="noopener" href="https://wa.me/55<?= e($whats) ?>?text=<?= e('Olá! Sobre a OS ' . $os['number'] . '...') ?>"><i class="bi bi-whatsapp me-1"></i>WhatsApp</a><?php endif; ?>
     <a class="btn btn-outline-secondary" href="<?= e(url('admin/os/' . $os['id'] . '/imprimir')) ?>" target="_blank"><i class="bi bi-printer me-1"></i>Imprimir</a>
     <?php if ($os['status'] !== 'cancelada'): ?><a class="btn btn-outline-primary" href="<?= e(url('admin/os/' . $os['id'] . '/editar')) ?>"><i class="bi bi-pencil me-1"></i>Editar</a><?php endif; ?>
+    <form class="d-inline" method="post" action="<?= e(url('admin/os/' . $os['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir a OS <?= e($os['number']) ?>? O estoque será estornado e os lançamentos vinculados serão removidos. Esta ação não pode ser desfeita.');">
+      <?= csrf_field() ?>
+      <button class="btn btn-outline-danger" title="Excluir OS"><i class="bi bi-trash me-1"></i>Excluir</button>
+    </form>
   </div>
 </div>
 

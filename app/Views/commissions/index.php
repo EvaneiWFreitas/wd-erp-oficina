@@ -43,17 +43,23 @@
         <?php foreach ($result['rows'] as $c): ?>
           <tr>
             <td><?php if ($c['status'] === 'pendente'): ?><input class="form-check-input" type="checkbox" form="bulkForm" name="ids[]" value="<?= (int)$c['id'] ?>"><?php endif; ?></td>
-            <td class="fw-semibold"><?= e($c['mechanic_name']) ?></td>
+            <td class="fw-semibold"><?= e($c['mechanic_name'] ?: 'Mecânico removido') ?></td>
             <td class="small"><?= $c['os_number'] ? e($c['os_number']) : '—' ?></td>
             <td class="text-end small"><?= money($c['base_amount']) ?></td>
             <td class="text-end small"><?= number_format((float)$c['pct'], 2, ',', '.') ?>%</td>
             <td class="text-end fw-semibold"><?= money($c['amount']) ?></td>
             <td><span class="badge text-bg-<?= $c['status'] === 'paga' ? 'success' : ($c['status'] === 'cancelada' ? 'secondary' : 'warning') ?>"><?= e($statuses[$c['status']] ?? $c['status']) ?></span></td>
             <td class="small"><?= e(datebr($c['created_at'])) ?><?= $c['paid_at'] ? '<div class="text-success">paga em ' . e(datebr($c['paid_at'])) . '</div>' : '' ?></td>
-            <td class="text-end">
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary" href="<?= e(url('admin/comissoes/' . $c['id'])) ?>" title="Visualizar"><i class="bi bi-eye"></i></a>
+              <a class="btn btn-sm btn-outline-primary" href="<?= e(url('admin/comissoes/' . $c['id'] . '/editar')) ?>" title="Editar"><i class="bi bi-pencil"></i></a>
               <?php if ($c['status'] === 'pendente'): ?>
-                <form method="post" action="<?= e(url('admin/comissoes/' . $c['id'] . '/pagar')) ?>" onsubmit="return confirm('Marcar esta comissão como paga?');"><?= csrf_field() ?><button class="btn btn-sm btn-outline-success"><i class="bi bi-cash-coin me-1"></i>Pagar</button></form>
+                <form class="d-inline" method="post" action="<?= e(url('admin/comissoes/' . $c['id'] . '/pagar')) ?>" onsubmit="return confirm('Marcar esta comissão como paga?');"><?= csrf_field() ?><button class="btn btn-sm btn-outline-success"><i class="bi bi-cash-coin me-1"></i>Pagar</button></form>
               <?php endif; ?>
+              <form class="d-inline" method="post" action="<?= e(url('admin/comissoes/' . $c['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir esta comissão? Esta ação não pode ser desfeita.');">
+                <?= csrf_field() ?>
+                <button class="btn btn-sm btn-outline-danger" title="Excluir"><i class="bi bi-trash"></i></button>
+              </form>
             </td>
           </tr>
         <?php endforeach; ?>

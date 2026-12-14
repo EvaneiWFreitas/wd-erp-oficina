@@ -7,6 +7,7 @@ use App\Models\Appointment;
 use App\Models\Gallery;
 use App\Models\Service;
 use App\Models\Testimonial;
+use App\Models\Vehicle;
 
 class PublicController extends Controller
 {
@@ -14,19 +15,56 @@ class PublicController extends Controller
 
     public function home(): void
     {
-        $this->view('public/home', [
+        $this->view('public/home', $this->homeData([
             'pageTitle' => setting('shop_name', 'Oficina Mecânica'),
+        ]), 'public');
+    }
+
+    /** Página pública dedicada (sobre, servicos, motos, estrutura, contato, agendamento). */
+    public function pages(string $slug = ''): void
+    {
+        $slug = trim($slug, '/');
+        $titles = [
+            'sobre' => 'Sobre nós',
+            'servicos' => 'Serviços',
+            'motos' => 'Motocicletas',
+            'carros' => 'Carros',
+            'estrutura' => 'Estrutura',
+            'contato' => 'Contato',
+            'agendamento' => 'Agendamento',
+        ];
+        if (!isset($titles[$slug])) {
+            http_response_code(404);
+            \App\Core\View::render('errors/404', [], 'public');
+            return;
+        }
+        $category = match ($slug) {
+            'carros' => 'automovel',
+            'motos' => 'motocicleta',
+            default => '',
+        };
+        $this->view('public/page', $this->homeData([
+            'pageTitle' => $titles[$slug] . ' · ' . setting('shop_name', 'Oficina Mecânica'),
+            'section' => $slug,
+            'only' => match ($slug) { 'carros' => 'carros', 'motos' => 'motos', default => '' },
+        ], $category), 'public');
+    }
+
+    private function homeData(array $extra = [], string $vehicleCategory = ''): array
+    {
+        return array_merge([
             'services' => Database::all("SELECT * FROM services WHERE active = 1 ORDER BY category, name"),
             'mechanics' => Database::all("SELECT * FROM employees WHERE is_mechanic = 1 AND status = 'ativo' ORDER BY name"),
             'testimonials' => Testimonial::all("id DESC") ? Database::all('SELECT * FROM testimonials WHERE active = 1 ORDER BY id DESC LIMIT 6') : [],
             'gallery' => Database::all('SELECT * FROM gallery WHERE active = 1 ORDER BY id DESC LIMIT 8'),
+            'vehicles' => Vehicle::showcase($vehicleCategory, 24),
             'slots' => json_decode(setting('appointment_slots', '[]'), true) ?: ['08:00', '09:00', '10:00', '11:00', '13:00', '14:00', '15:00', '16:00', '17:00'],
             'stats' => [
                 'clients' => (int)Database::value('SELECT COUNT(*) FROM clients'),
                 'orders' => (int)Database::value('SELECT COUNT(*) FROM work_orders'),
                 'services' => (int)Database::value('SELECT COUNT(*) FROM services WHERE active = 1'),
             ],
-        ], 'public');
+        ], $extra);
     }
 
     public function book(): void

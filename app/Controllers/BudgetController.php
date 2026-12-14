@@ -241,13 +241,9 @@ class BudgetController extends AdminController
     {
         $this->requirePost();
         $budget = $this->load($id);
-        if ($budget['status'] === 'convertido') {
-            flash('danger', 'Orçamento convertido em OS não pode ser excluído.');
-            $this->redirect('admin/orcamentos/' . $id);
-        }
         Budget::deleteRow((int)$id);
-        Audit::log('excluir', 'budgets', (int)$id, 'Orçamento excluído');
-        flash('success', 'Orçamento excluído.');
+        Audit::log('excluir', 'budgets', (int)$id, 'Orçamento excluído' . ($budget['status'] === 'convertido' ? ' (já convertido em OS; a OS foi mantida)' : ''));
+        flash('success', 'Orçamento excluído.' . ($budget['status'] === 'convertido' ? ' A OS gerada a partir dele foi mantida.' : ''));
         $this->redirect('admin/orcamentos');
     }
 

@@ -74,8 +74,17 @@ class SiteAdminController extends AdminController
             flash('danger', 'Informe o nome e o depoimento.');
             $this->redirect('admin/site');
         }
+        $photo = null;
+        if (!empty($_FILES['photo']['name'])) {
+            try {
+                $photo = upload_file($_FILES['photo'], 'testimonials');
+            } catch (\Throwable $e) {
+                flash('warning', 'Depoimento salvo, mas a foto não pôde ser enviada: ' . $e->getMessage());
+            }
+        }
         $id = Testimonial::create([
             'name' => mb_substr($name, 0, 120),
+            'photo_path' => $photo,
             'vehicle' => mb_substr(trim((string)$this->post('vehicle', '')), 0, 120),
             'message' => mb_substr($message, 0, 1000),
             'rating' => min(5, max(1, (int)$this->post('rating', 5))),
@@ -83,6 +92,54 @@ class SiteAdminController extends AdminController
         ]);
         Audit::log('criar', 'site', $id, 'Depoimento adicionado');
         flash('success', 'Depoimento adicionado.');
+        $this->redirect('admin/site');
+    }
+
+    public function updateTestimonial(string $id): void
+    {
+        $this->requirePost();
+        $item = Testimonial::find((int)$id);
+        if (!$item) {
+            flash('danger', 'Depoimento não encontrado.');
+            $this->redirect('admin/site');
+        }
+        $name = trim((string)$this->post('name', ''));
+        $message = trim((string)$this->post('message', ''));
+        if ($name === '' || $message === '') {
+            flash('danger', 'Informe o nome e o depoimento.');
+            $this->redirect('admin/site');
+        }
+        $photo = $item['photo_path'] ?? null;
+        if (!empty($_FILES['photo']['name'])) {
+            try {
+                $new = upload_file($_FILES['photo'], 'testimonials');
+                if ($new) {
+                    if ($photo) {
+                        $old = ROOT_PATH . '/uploads/' . $photo;
+                        if (is_file($old)) @unlink($old);
+                    }
+                    $photo = $new;
+                }
+            } catch (\Throwable $e) {
+                flash('warning', 'Depoimento salvo, mas a foto não pôde ser enviada: ' . $e->getMessage());
+            }
+        } elseif ($this->post('photo_remove')) {
+            if ($photo) {
+                $old = ROOT_PATH . '/uploads/' . $photo;
+                if (is_file($old)) @unlink($old);
+            }
+            $photo = null;
+        }
+        Testimonial::updateRow((int)$id, [
+            'name' => mb_substr($name, 0, 120),
+            'photo_path' => $photo,
+            'vehicle' => mb_substr(trim((string)$this->post('vehicle', '')), 0, 120),
+            'message' => mb_substr($message, 0, 1000),
+            'rating' => min(5, max(1, (int)$this->post('rating', 5))),
+            'active' => $this->post('active') ? 1 : 0,
+        ]);
+        Audit::log('editar', 'site', (int)$id, 'Depoimento editado');
+        flash('success', 'Depoimento atualizado.');
         $this->redirect('admin/site');
     }
 
@@ -99,6 +156,11 @@ class SiteAdminController extends AdminController
     public function deleteTestimonial(string $id): void
     {
         $this->requirePost();
+        $item = Testimonial::find((int)$id);
+        if ($item && !empty($item['photo_path'])) {
+            $path = ROOT_PATH . '/uploads/' . $item['photo_path'];
+            if (is_file($path)) @unlink($path);
+        }
         Testimonial::deleteRow((int)$id);
         Audit::log('excluir', 'site', (int)$id, 'Depoimento removido');
         flash('success', 'Depoimento removido.');

@@ -70,7 +70,7 @@ $methods = \App\Core\Labels::PAYMENT_METHODS;
                   <a class="btn btn-sm btn-outline-secondary" href="<?= e(url('admin/financeiro/contas/' . $a['id'] . '/editar')) ?>"><i class="bi bi-pencil"></i></a>
                   <form method="post" action="<?= e(url('admin/financeiro/contas/' . $a['id'] . '/cancelar')) ?>" onsubmit="return confirm('Cancelar esta conta?');"><?= csrf_field() ?><button class="btn btn-sm btn-outline-warning"><i class="bi bi-x-circle"></i></button></form>
                 <?php endif; ?>
-                <form method="post" action="<?= e(url('admin/financeiro/contas/' . $a['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir definitivamente esta conta?');"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
+                <form method="post" action="<?= e(url('admin/financeiro/contas/' . $a['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir definitivamente esta conta? Os movimentos de caixa vinculados também serão removidos.');"><?= csrf_field() ?><button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form>
               </div>
             </td>
           </tr>

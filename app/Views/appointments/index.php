@@ -59,6 +59,13 @@
             <td><?= status_badge($a['status']) ?></td>
             <td class="text-end">
               <div class="d-inline-flex flex-column gap-1 align-items-stretch" style="min-width:180px">
+                <div class="d-flex gap-1">
+                  <a class="btn btn-sm btn-outline-secondary flex-fill" href="<?= e(url('admin/agendamentos/' . $a['id'])) ?>" title="Visualizar"><i class="bi bi-eye"></i></a>
+                  <form class="flex-fill d-inline" method="post" action="<?= e(url('admin/agendamentos/' . $a['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir este agendamento? Esta ação não pode ser desfeita.');">
+                    <?= csrf_field() ?>
+                    <button class="btn btn-sm btn-outline-danger w-100" title="Excluir"><i class="bi bi-trash"></i></button>
+                  </form>
+                </div>
                 <form method="post" action="<?= e(url('admin/agendamentos/' . $a['id'] . '/status')) ?>" class="d-flex gap-1">
                   <?= csrf_field() ?>
                   <select class="form-select form-select-sm" name="status">

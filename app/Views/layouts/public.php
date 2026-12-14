@@ -37,12 +37,12 @@ $logo = setting('logo_path');
     </button>
     <div class="collapse navbar-collapse" id="siteNav">
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
-        <li class="nav-item"><a class="nav-link" href="<?= e(url('')) ?>#sobre">Sobre</a></li>
-        <li class="nav-item"><a class="nav-link" href="<?= e(url('')) ?>#servicos">Serviços</a></li>
-        <li class="nav-item"><a class="nav-link" href="<?= e(url('')) ?>#motos">Motocicletas</a></li>
-        <li class="nav-item"><a class="nav-link" href="<?= e(url('')) ?>#estrutura">Estrutura</a></li>
-        <li class="nav-item"><a class="nav-link" href="<?= e(url('')) ?>#contato">Contato</a></li>
-        <li class="nav-item ms-lg-2"><a class="btn btn-brand" href="<?= e(url('')) ?>#agendamento"><i class="bi bi-calendar-plus me-1"></i>Agendar</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= e(url('sobre')) ?>">Sobre</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= e(url('servicos')) ?>">Serviços</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= e(url('carros')) ?>">Carros</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= e(url('motos')) ?>">Motocicletas</a></li>
+        <li class="nav-item"><a class="nav-link" href="<?= e(url('contato')) ?>">Contato</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-brand" href="<?= e(url('agendamento')) ?>"><i class="bi bi-calendar-plus me-1"></i>Agendar</a></li>
         <li class="nav-item"><a class="btn btn-outline-light btn-sm ms-lg-1" href="<?= e(url('login')) ?>" title="Acesso administrativo"><i class="bi bi-lock"></i></a></li>
       </ul>
     </div>

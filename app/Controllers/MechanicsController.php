@@ -25,7 +25,9 @@ class MechanicsController extends EmployeeController
 
     protected function afterSave(int $id, array $data, ?array $record): void
     {
-        flash('success', 'Mecânico salvo com sucesso.');
+        $pct = (float)($data['commission_pct'] ?? 0);
+        $this->syncCommissions($id, $pct);
+        flash('success', 'Mecânico salvo com sucesso.' . ($pct > 0 ? ' Comissões atualizadas para ' . number_format($pct, 2, ',', '.') . '%.' : ''));
         $this->redirect($this->route);
     }
 }

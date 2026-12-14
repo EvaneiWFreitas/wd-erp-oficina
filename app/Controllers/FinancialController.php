@@ -181,13 +181,20 @@ class FinancialController extends AdminController
     {
         $this->requirePost();
         $account = $this->loadAccount($id);
-        if ((float)$account['paid_amount'] > 0) {
-            flash('danger', 'Não é possível excluir conta com pagamentos registrados.');
-            $this->redirect($this->listRoute($account['type']));
+        $paid = (float)$account['paid_amount'];
+        if ($paid > 0) {
+            $moved = (int)Database::value("SELECT COUNT(*) FROM cash_movements WHERE ref_type = 'account' AND ref_id = ?", [(int)$id]);
+            Database::transaction(function () use ($id) {
+                Database::run("DELETE FROM cash_movements WHERE ref_type = 'account' AND ref_id = ?", [(int)$id]);
+                Database::run('DELETE FROM accounts WHERE id = ?', [(int)$id]);
+            });
+            Audit::log('excluir', 'financial', (int)$id, 'Conta excluída com ' . money($paid) . ' já movimentado' . ($moved ? ' (' . $moved . ' movimento(s) de caixa removido(s))' : ''));
+            flash('success', 'Conta excluída.' . ($moved ? ' Os movimentos de caixa vinculados também foram removidos.' : ''));
+        } else {
+            Account::deleteRow((int)$id);
+            Audit::log('excluir', 'financial', (int)$id, 'Conta excluída');
+            flash('success', 'Conta excluída.');
         }
-        Account::deleteRow((int)$id);
-        Audit::log('excluir', 'financial', (int)$id, 'Conta excluída');
-        flash('success', 'Conta excluída.');
         $this->redirect($this->listRoute($account['type']));
     }
 
@@ -305,6 +312,48 @@ class FinancialController extends AdminController
         ], 'id = ?', [(int)$register['id']]);
         Audit::log('fechar', 'cash', (int)$register['id'], 'Caixa fechado com saldo ' . money($closing));
         flash('success', 'Caixa fechado. Saldo informado: ' . money($closing) . ' · saldo do sistema: ' . money($summary['balance']) . '.');
+        $this->redirect('admin/financeiro/caixa');
+    }
+
+    public function showRegister(string $id): void
+    {
+        $register = Database::first(
+            'SELECT cr.*, uo.name AS opened_by_name, uc.name AS closed_by_name
+             FROM cash_registers cr
+             LEFT JOIN users uo ON uo.id = cr.opened_by
+             LEFT JOIN users uc ON uc.id = cr.closed_by
+             WHERE cr.id = ?',
+            [(int)$id]
+        );
+        if (!$register) {
+            flash('danger', 'Caixa não encontrado.');
+            $this->redirect('admin/financeiro/caixa');
+        }
+        $this->view('financial/cash_show', [
+            'pageTitle' => 'Caixa #' . $register['id'],
+            'register' => $register,
+            'summary' => CashRegister::summary((int)$id),
+            'movements' => CashMovement::byRegister((int)$id),
+        ]);
+    }
+
+    public function destroyRegister(string $id): void
+    {
+        $this->requirePost();
+        $register = Database::first('SELECT * FROM cash_registers WHERE id = ?', [(int)$id]);
+        if (!$register) {
+            flash('danger', 'Caixa não encontrado.');
+            $this->redirect('admin/financeiro/caixa');
+        }
+        if ($register['status'] === 'aberto') {
+            flash('danger', 'Feche o caixa antes de excluí-lo.');
+            $this->redirect('admin/financeiro/caixa');
+        }
+        Database::transaction(function () use ($id) {
+            Database::run('DELETE FROM cash_registers WHERE id = ?', [(int)$id]);
+        });
+        Audit::log('excluir', 'cash', (int)$id, 'Caixa #' . $id . ' excluído com suas movimentações');
+        flash('success', 'Caixa #' . (int)$id . ' excluído.');
         $this->redirect('admin/financeiro/caixa');
     }
 

@@ -14,11 +14,10 @@ $isOpen = $purchase['status'] === 'solicitado';
   <div class="d-flex gap-2">
     <a class="btn btn-outline-secondary" href="<?= e(url('admin/compras')) ?>"><i class="bi bi-arrow-left me-1"></i>Voltar</a>
     <?php if ($isOpen): ?>
+      <a class="btn btn-outline-primary" href="<?= e(url('admin/compras/' . $purchase['id'] . '/editar')) ?>"><i class="bi bi-pencil me-1"></i>Editar</a>
       <form method="post" action="<?= e(url('admin/compras/' . $purchase['id'] . '/cancelar')) ?>" onsubmit="return confirm('Cancelar esta compra?');"><?= csrf_field() ?><button class="btn btn-outline-warning"><i class="bi bi-x-circle me-1"></i>Cancelar</button></form>
     <?php endif; ?>
-    <?php if ($purchase['status'] !== 'recebido'): ?>
-      <form method="post" action="<?= e(url('admin/compras/' . $purchase['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir definitivamente esta compra?');"><?= csrf_field() ?><button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Excluir</button></form>
-    <?php endif; ?>
+    <form method="post" action="<?= e(url('admin/compras/' . $purchase['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir definitivamente esta compra?<?= $purchase['status'] === 'recebido' ? ' O estoque será estornado e a conta a pagar não paga removida.' : '' ?>');"><?= csrf_field() ?><button class="btn btn-outline-danger"><i class="bi bi-trash me-1"></i>Excluir</button></form>
   </div>
 </div>
 

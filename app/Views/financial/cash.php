@@ -102,9 +102,9 @@ $methods = \App\Core\Labels::PAYMENT_METHODS;
     <h2 class="h6 mb-3">Histórico de caixas</h2>
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
-        <thead><tr><th>#</th><th>Abertura</th><th>Fechamento</th><th>Saldo inicial</th><th>Saldo final</th><th>Operadores</th><th>Status</th></tr></thead>
+        <thead><tr><th>#</th><th>Abertura</th><th>Fechamento</th><th>Saldo inicial</th><th>Saldo final</th><th>Operadores</th><th>Status</th><th class="text-end">Ações</th></tr></thead>
         <tbody>
-        <?php if (!$history): ?><tr><td colspan="7" class="text-center text-secondary py-4">Nenhum caixa registrado.</td></tr><?php endif; ?>
+        <?php if (!$history): ?><tr><td colspan="8" class="text-center text-secondary py-4">Nenhum caixa registrado.</td></tr><?php endif; ?>
         <?php foreach ($history as $h): ?>
           <tr>
             <td><?= (int)$h['id'] ?></td>
@@ -114,6 +114,15 @@ $methods = \App\Core\Labels::PAYMENT_METHODS;
             <td class="small"><?= $h['closed_at'] ? money($h['closing_balance']) : '—' ?></td>
             <td class="small"><?= e($h['opened_by_name'] ?: '—') ?><?= $h['closed_by_name'] ? ' / ' . e($h['closed_by_name']) : '' ?></td>
             <td><?= status_badge($h['status']) ?></td>
+            <td class="text-end text-nowrap">
+              <a class="btn btn-sm btn-outline-secondary" href="<?= e(url('admin/financeiro/caixa/' . $h['id'])) ?>" title="Visualizar"><i class="bi bi-eye"></i></a>
+              <?php if ($h['status'] !== 'aberto'): ?>
+                <form class="d-inline" method="post" action="<?= e(url('admin/financeiro/caixa/' . $h['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir o caixa #<?= (int)$h['id'] ?> e todas as suas movimentações? Esta ação não pode ser desfeita.');">
+                  <?= csrf_field() ?>
+                  <button class="btn btn-sm btn-outline-danger" title="Excluir"><i class="bi bi-trash"></i></button>
+                </form>
+              <?php endif; ?>
+            </td>
           </tr>
         <?php endforeach; ?>
         </tbody>

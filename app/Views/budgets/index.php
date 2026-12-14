@@ -38,6 +38,10 @@
               <a class="btn btn-sm btn-outline-secondary" href="<?= e(url('admin/orcamentos/' . $b['id'])) ?>"><i class="bi bi-eye"></i></a>
               <a class="btn btn-sm btn-outline-primary" href="<?= e(url('admin/orcamentos/' . $b['id'] . '/editar')) ?>"><i class="bi bi-pencil"></i></a>
               <a class="btn btn-sm btn-outline-secondary" href="<?= e(url('admin/orcamentos/' . $b['id'] . '/imprimir')) ?>" target="_blank"><i class="bi bi-printer"></i></a>
+              <form class="d-inline" method="post" action="<?= e(url('admin/orcamentos/' . $b['id'] . '/excluir')) ?>" onsubmit="return confirm('Excluir o orçamento <?= e($b['number']) ?>? Esta ação não pode ser desfeita.');">
+                <?= csrf_field() ?>
+                <button class="btn btn-sm btn-outline-danger" title="Excluir"><i class="bi bi-trash"></i></button>
+              </form>
             </td>
           </tr>
         <?php endforeach; ?>

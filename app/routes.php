@@ -9,6 +9,11 @@ use App\Controllers\PublicController;
 
 // Público
 $router->get('/', 'App\\Controllers\\PublicController@home');
+foreach (['sobre', 'servicos', 'motos', 'carros', 'contato', 'agendamento'] as $section) {
+    $router->get('/' . $section, function () use ($section): void {
+        (new PublicController())->pages($section);
+    });
+}
 $router->post('/agendar', 'App\\Controllers\\PublicController@book');
 $router->get('/media', 'App\\Controllers\\MediaController@serve');
 
@@ -38,6 +43,8 @@ $router->post('/admin/clientes/{id}', 'App\\Controllers\\ClientController@update
 $router->get('/admin/veiculos', 'App\\Controllers\\VehicleController@index');
 $router->get('/admin/veiculos/novo', 'App\\Controllers\\VehicleController@create');
 $router->post('/admin/veiculos', 'App\\Controllers\\VehicleController@store');
+$router->post('/admin/veiculos/{id}/fotos', 'App\\Controllers\\VehicleController@uploadPhoto');
+$router->post('/admin/veiculos/{id}/fotos/{photo}/excluir', 'App\\Controllers\\VehicleController@deletePhoto');
 $router->get('/admin/veiculos/{id}/editar', 'App\\Controllers\\VehicleController@edit');
 $router->post('/admin/veiculos/{id}/excluir', 'App\\Controllers\\VehicleController@destroy');
 $router->get('/admin/veiculos/{id}', 'App\\Controllers\\VehicleController@show');
@@ -98,6 +105,7 @@ $router->get('/admin/os', 'App\\Controllers\\WorkOrderController@index');
 $router->get('/admin/os/nova', 'App\\Controllers\\WorkOrderController@create');
 $router->post('/admin/os', 'App\\Controllers\\WorkOrderController@store');
 $router->post('/admin/os/{id}/status', 'App\\Controllers\\WorkOrderController@updateStatus');
+$router->post('/admin/os/{id}/excluir', 'App\\Controllers\\WorkOrderController@destroy');
 $router->post('/admin/os/{id}/itens', 'App\\Controllers\\WorkOrderController@addItem');
 $router->post('/admin/os/{id}/itens/{item}/excluir', 'App\\Controllers\\WorkOrderController@deleteItem');
 $router->post('/admin/os/{id}/ajustes', 'App\\Controllers\\WorkOrderController@adjustments');
@@ -127,7 +135,9 @@ $router->post('/admin/orcamentos/{id}', 'App\\Controllers\\BudgetController@upda
 
 // Agendamentos
 $router->get('/admin/agendamentos', 'App\\Controllers\\AppointmentController@index');
+$router->get('/admin/agendamentos/{id}', 'App\\Controllers\\AppointmentController@show');
 $router->post('/admin/agendamentos/{id}/status', 'App\\Controllers\\AppointmentController@updateStatus');
+$router->post('/admin/agendamentos/{id}/excluir', 'App\\Controllers\\AppointmentController@destroy');
 $router->post('/admin/agendamentos/{id}/converter', 'App\\Controllers\\AppointmentController@convert');
 
 // Financeiro
@@ -140,6 +150,8 @@ $router->get('/admin/financeiro/caixa', 'App\\Controllers\\FinancialController@c
 $router->post('/admin/financeiro/caixa/abrir', 'App\\Controllers\\FinancialController@openCash');
 $router->post('/admin/financeiro/caixa/movimentar', 'App\\Controllers\\FinancialController@moveCash');
 $router->post('/admin/financeiro/caixa/fechar', 'App\\Controllers\\FinancialController@closeCash');
+$router->get('/admin/financeiro/caixa/{id}', 'App\\Controllers\\FinancialController@showRegister');
+$router->post('/admin/financeiro/caixa/{id}/excluir', 'App\\Controllers\\FinancialController@destroyRegister');
 $router->post('/admin/financeiro/contas/{id}/baixar', 'App\\Controllers\\FinancialController@pay');
 $router->post('/admin/financeiro/contas/{id}/cancelar', 'App\\Controllers\\FinancialController@cancel');
 $router->post('/admin/financeiro/contas/{id}/excluir', 'App\\Controllers\\FinancialController@destroy');
@@ -148,13 +160,19 @@ $router->post('/admin/financeiro/contas/{id}', 'App\\Controllers\\FinancialContr
 
 // Comissões
 $router->get('/admin/comissoes', 'App\\Controllers\\CommissionController@index');
+$router->get('/admin/comissoes/{id}/editar', 'App\\Controllers\\CommissionController@edit');
+$router->get('/admin/comissoes/{id}', 'App\\Controllers\\CommissionController@show');
 $router->post('/admin/comissoes/pagar-lote', 'App\\Controllers\\CommissionController@payAll');
 $router->post('/admin/comissoes/{id}/pagar', 'App\\Controllers\\CommissionController@pay');
+$router->post('/admin/comissoes/{id}/excluir', 'App\\Controllers\\CommissionController@destroy');
+$router->post('/admin/comissoes/{id}', 'App\\Controllers\\CommissionController@update');
 
 // Compras
 $router->get('/admin/compras', 'App\\Controllers\\PurchaseController@index');
 $router->get('/admin/compras/nova', 'App\\Controllers\\PurchaseController@create');
 $router->post('/admin/compras', 'App\\Controllers\\PurchaseController@store');
+$router->get('/admin/compras/{id}/editar', 'App\\Controllers\\PurchaseController@edit');
+$router->post('/admin/compras/{id}', 'App\\Controllers\\PurchaseController@update');
 $router->post('/admin/compras/{id}/itens/{item}/excluir', 'App\\Controllers\\PurchaseController@deleteItem');
 $router->post('/admin/compras/{id}/itens', 'App\\Controllers\\PurchaseController@addItem');
 $router->post('/admin/compras/{id}/receber', 'App\\Controllers\\PurchaseController@receive');
@@ -175,6 +193,7 @@ $router->post('/admin/site/galeria', 'App\\Controllers\\SiteAdminController@stor
 $router->post('/admin/site/galeria/{id}/alternar', 'App\\Controllers\\SiteAdminController@toggleGallery');
 $router->post('/admin/site/galeria/{id}/excluir', 'App\\Controllers\\SiteAdminController@deleteGallery');
 $router->post('/admin/site/depoimentos', 'App\\Controllers\\SiteAdminController@storeTestimonial');
+$router->post('/admin/site/depoimentos/{id}', 'App\\Controllers\\SiteAdminController@updateTestimonial');
 $router->post('/admin/site/depoimentos/{id}/alternar', 'App\\Controllers\\SiteAdminController@toggleTestimonial');
 $router->post('/admin/site/depoimentos/{id}/excluir', 'App\\Controllers\\SiteAdminController@deleteTestimonial');
 

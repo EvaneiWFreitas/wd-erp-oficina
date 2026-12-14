@@ -2,6 +2,7 @@
 /** @var array $vehicle */
 /** @var array $client */
 /** @var array $history */
+/** @var array $photos */
 ?>
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
   <div>
@@ -39,6 +40,11 @@
           <?php endif; ?>
         </div>
         <?php if ($vehicle['notes']): ?><hr><div class="small text-secondary mb-1">Observações</div><div class="small"><?= nl2br(e($vehicle['notes'])) ?></div><?php endif; ?>
+      </div>
+    </div>
+    <div class="card border-0 shadow-sm mt-3">
+      <div class="card-body">
+        <?php require ROOT_PATH . '/app/Views/vehicles/_photos.php'; ?>
       </div>
     </div>
   </div>

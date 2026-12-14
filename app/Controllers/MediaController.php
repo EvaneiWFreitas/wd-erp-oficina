@@ -15,7 +15,7 @@ class MediaController extends Controller
             exit('Arquivo não encontrado.');
         }
         $relative = str_replace('\\', '/', substr($path, strlen($uploadsBase) + 1));
-        $publicPrefixes = ['gallery/', 'site/', 'logo/', 'favicon/'];
+        $publicPrefixes = ['gallery/', 'site/', 'logo/', 'favicon/', 'vehicles/', 'employees/', 'testimonials/'];
         $isPublic = false;
         foreach ($publicPrefixes as $prefix) {
             if (str_starts_with($relative, $prefix)) $isPublic = true;

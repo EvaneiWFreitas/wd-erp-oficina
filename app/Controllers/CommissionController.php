@@ -33,6 +33,89 @@ class CommissionController extends AdminController
         ]);
     }
 
+    public function show(string $id): void
+    {
+        $commission = Database::first(
+            'SELECT cm.*, e.name AS mechanic_name, e.specialty AS mechanic_specialty, wo.number AS os_number, wo.status AS os_status
+             FROM commissions cm
+             LEFT JOIN employees e ON e.id = cm.mechanic_id
+             LEFT JOIN work_orders wo ON wo.id = cm.work_order_id
+             WHERE cm.id = ?',
+            [(int)$id]
+        );
+        if (!$commission) {
+            flash('danger', 'Comissão não encontrada.');
+            $this->redirect('admin/comissoes');
+        }
+        $this->view('commissions/show', [
+            'pageTitle' => 'Comissão #' . $commission['id'],
+            'commission' => $commission,
+            'statuses' => self::STATUSES,
+        ]);
+    }
+
+    public function destroy(string $id): void
+    {
+        $this->requirePost();
+        $commission = Commission::find((int)$id);
+        if (!$commission) {
+            flash('danger', 'Comissão não encontrada.');
+            $this->redirect('admin/comissoes');
+        }
+        Commission::deleteRow((int)$id);
+        Audit::log('excluir', 'commissions', (int)$id, 'Comissão excluída (' . $commission['status'] . '): ' . money($commission['amount']));
+        flash('success', 'Comissão excluída.');
+        $this->redirect('admin/comissoes');
+    }
+
+    public function edit(string $id): void
+    {
+        $commission = Commission::find((int)$id);
+        if (!$commission) {
+            flash('danger', 'Comissão não encontrada.');
+            $this->redirect('admin/comissoes');
+        }
+        $this->view('commissions/form', [
+            'pageTitle' => 'Editar comissão #' . $commission['id'],
+            'commission' => $commission,
+            'mechanics' => Employee::mechanicOptions(),
+            'statuses' => self::STATUSES,
+        ]);
+    }
+
+    public function update(string $id): void
+    {
+        $this->requirePost();
+        $commission = Commission::find((int)$id);
+        if (!$commission) {
+            flash('danger', 'Comissão não encontrada.');
+            $this->redirect('admin/comissoes');
+        }
+        $mechanicId = (int)$this->post('mechanic_id');
+        if (!Employee::find($mechanicId)) {
+            flash('danger', 'Selecione um mecânico válido.');
+            $this->redirect('admin/comissoes/' . $id . '/editar');
+        }
+        $status = (string)$this->post('status', 'pendente');
+        if (!isset(self::STATUSES[$status])) $status = 'pendente';
+        $base = max(0, parse_money($this->post('base_amount', 0)));
+        $pct = max(0, (float)str_replace(',', '.', (string)$this->post('pct', 0)));
+        $amount = parse_money($this->post('amount', 0));
+        if ($amount <= 0) $amount = round($base * $pct / 100, 2);
+        $data = [
+            'mechanic_id' => $mechanicId,
+            'base_amount' => $base,
+            'pct' => $pct,
+            'amount' => $amount,
+            'status' => $status,
+            'paid_at' => $status === 'paga' ? ($commission['paid_at'] ?: now_db()) : null,
+        ];
+        Commission::updateRow((int)$id, $data);
+        Audit::log('editar', 'commissions', (int)$id, 'Comissão editada: ' . money($amount) . ' (' . $status . ')');
+        flash('success', 'Comissão atualizada.');
+        $this->redirect('admin/comissoes/' . $id);
+    }
+
     public function pay(string $id): void
     {
         $this->requirePost();

@@ -43,6 +43,34 @@ class AppointmentController extends AdminController
         ]);
     }
 
+    public function show(string $id): void
+    {
+        $appointment = Appointment::find((int)$id);
+        if (!$appointment) {
+            flash('danger', 'Agendamento não encontrado.');
+            $this->redirect('admin/agendamentos');
+        }
+        $this->view('appointments/show', [
+            'pageTitle' => 'Agendamento #' . $appointment['id'],
+            'appointment' => $appointment,
+            'statuses' => Labels::APPOINTMENT_STATUS,
+        ]);
+    }
+
+    public function destroy(string $id): void
+    {
+        $this->requirePost();
+        $appointment = Appointment::find((int)$id);
+        if (!$appointment) {
+            flash('danger', 'Agendamento não encontrado.');
+            $this->redirect('admin/agendamentos');
+        }
+        Appointment::deleteRow((int)$id);
+        Audit::log('excluir', 'appointments', (int)$id, 'Agendamento excluído: ' . $appointment['name'] . ' (' . $appointment['desired_date'] . ')');
+        flash('success', 'Agendamento excluído.');
+        $this->redirect('admin/agendamentos');
+    }
+
     public function updateStatus(string $id): void
     {
         $this->requirePost();

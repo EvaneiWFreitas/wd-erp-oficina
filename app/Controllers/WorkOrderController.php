@@ -381,6 +381,26 @@ class WorkOrderController extends AdminController
         ], null);
     }
 
+    public function destroy(string $id): void
+    {
+        $this->requirePost();
+        $os = $this->load($id);
+        $photos = WorkOrder::photos((int)$id);
+        try {
+            WorkOrderService::purge((int)$id);
+        } catch (\Throwable $e) {
+            flash('danger', 'Não foi possível excluir a OS: ' . $e->getMessage());
+            $this->redirect('admin/os/' . $id);
+        }
+        foreach ($photos as $p) {
+            $file = ROOT_PATH . '/uploads/' . $p['file_path'];
+            if (is_file($file)) @unlink($file);
+        }
+        Audit::log('excluir', 'work_orders', (int)$id, 'OS excluída: ' . $os['number']);
+        flash('success', 'OS ' . $os['number'] . ' excluída. Estoque estornado e lançamentos vinculados removidos.');
+        $this->redirect('admin/os');
+    }
+
     private function load(string $id): array
     {
         $os = WorkOrder::detail((int)$id);

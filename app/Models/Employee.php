@@ -8,7 +8,7 @@ class Employee extends Model
 {
     protected static string $table = 'employees';
     protected static array $fillable = [
-        'name', 'cpf', 'phone', 'email', 'address', 'position', 'hire_date', 'status',
+        'name', 'photo_path', 'cpf', 'phone', 'email', 'address', 'position', 'hire_date', 'status',
         'specialty', 'is_mechanic', 'commission_pct', 'user_id', 'notes',
     ];
     protected static array $searchable = ['name', 'cpf', 'phone', 'email', 'position', 'specialty'];

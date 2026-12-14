@@ -22,11 +22,11 @@ class Commission extends Model
             $params[] = $mechanicId;
         }
         $whereSql = $where ? ' WHERE ' . implode(' AND ', $where) : '';
-        $total = (int)Database::value('SELECT COUNT(*) FROM commissions cm JOIN employees e ON e.id = cm.mechanic_id' . $whereSql, $params);
+        $total = (int)Database::value('SELECT COUNT(*) FROM commissions cm LEFT JOIN employees e ON e.id = cm.mechanic_id' . $whereSql, $params);
         $offset = (max(1, $page) - 1) * $perPage;
         $rows = Database::all(
             'SELECT cm.*, e.name AS mechanic_name, wo.number AS os_number FROM commissions cm
-             JOIN employees e ON e.id = cm.mechanic_id
+             LEFT JOIN employees e ON e.id = cm.mechanic_id
              LEFT JOIN work_orders wo ON wo.id = cm.work_order_id' . $whereSql .
             ' ORDER BY cm.id DESC LIMIT ' . (int)$perPage . ' OFFSET ' . (int)$offset,
             $params
