@@ -46,7 +46,6 @@ class PublicController extends Controller
         $this->view('public/page', $this->homeData([
             'pageTitle' => $titles[$slug] . ' · ' . setting('shop_name', 'Oficina Mecânica'),
             'section' => $slug,
-            'only' => match ($slug) { 'carros' => 'carros', 'motos' => 'motos', default => '' },
         ], $category), 'public');
     }
 

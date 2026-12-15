@@ -258,3 +258,20 @@ function now_db(): string
 {
     return date('Y-m-d H:i:s');
 }
+
+function vehicle_specs(array $v): array
+{
+    return array_filter([
+        'Ano' => trim(($v['year_manuf'] ?: '') . ' / ' . ($v['year_model'] ?: ''), ' /'),
+        'Cor' => $v['color'] ?: '',
+        'Combustível' => $v['fuel'] ?: '',
+        'Motorização' => $v['engine_size'] ?: '',
+        'Câmbio' => $v['transmission'] ?: '',
+        'Portas' => $v['doors'] ?: '',
+        'Placa' => $v['plate'] ?: '',
+        'RENAVAM' => $v['renavam'] ?: '',
+        'Chassi' => $v['chassis'] ?: '',
+        'Motor' => $v['engine_number'] ?: '',
+        'Quilometragem' => !empty($v['mileage']) ? number_format((int)$v['mileage'], 0, ',', '.') . ' km' : '',
+    ], fn($val) => $val !== '' && $val !== null);
+}

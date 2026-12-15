@@ -1,3 +1,8 @@
+<?php
+/** @var array $vehicles */
+$vehicles = $vehicles ?? [];
+$carros = array_values(array_filter($vehicles, fn($v) => $v['category'] !== 'motocicleta'));
+?>
 <section class="site-section" id="carros">
   <div class="container">
     <div class="row g-4 align-items-center">
@@ -22,5 +27,23 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+<section class="site-section" id="galeria-carros">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-kicker mb-2">Automóveis</div>
+      <h2 class="section-title">Carros que já passaram pela oficina</h2>
+      <p class="text-secondary mx-auto" style="max-width:640px">Conheça os carros atendidos por nossa equipe, com as informações técnicas e fotos de cada veículo.</p>
+    </div>
+    <?php if (!$carros): ?>
+      <div class="text-center text-secondary">Nenhum carro cadastrado ainda. Fale conosco pelo WhatsApp para mais informações.</div>
+    <?php else: ?>
+      <div class="row g-4">
+        <?php foreach ($carros as $v): ?>
+          <?php require __DIR__ . '/_vehicle_card.php'; ?>
+        <?php endforeach; ?>
+      </div>
+    <?php endif; ?>
   </div>
 </section>

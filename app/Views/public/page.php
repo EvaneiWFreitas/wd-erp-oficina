@@ -2,9 +2,9 @@
 /** @var string $section */
 $map = [
     'sobre' => ['sobre'],
-    'servicos' => ['servicos', 'motos', 'agendamento'],
-    'motos' => ['motos', 'veiculos'],
-    'carros' => ['carros', 'veiculos'],
+    'servicos' => ['servicos', 'paginaPrincipal', 'agendamento'],
+    'motos' => ['motos'],
+    'carros' => ['carros'],
     'estrutura' => ['equipe', 'depoimentos'],
     'contato' => ['contato', 'agendamento'],
     'agendamento' => ['agendamento', 'contato'],
